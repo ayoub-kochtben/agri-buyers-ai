@@ -1,0 +1,41 @@
+# Ossature technique du projet : base pgvector + backend FastAPI.
+
+services:
+  # --- Base de données PostgreSQL avec extension pgvector ---
+  db:
+    image: pgvector/pgvector:pg16
+    # Variables lues depuis le fichier .env (aucune valeur en dur ici)
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    # Volume persistant pour ne pas perdre les données
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Script d'init exécuté au premier démarrage : active l'extension vector
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    # Healthcheck : le backend ne démarre que quand la base répond
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # --- Backend FastAPI ---
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    # Démarre seulement quand la base de données est prête (healthy)
+    depends_on:
+      db:
+        condition: service_healthy
+    # Code monté en volume pour le rechargement automatique en développement
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  pgdata:

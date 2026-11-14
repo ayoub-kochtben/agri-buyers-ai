@@ -1,0 +1,22 @@
+# --- Secrets / environnement (jamais dans git) ---
+.env
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Node (frontend, plus tard) ---
+node_modules/
+
+# --- Logs ---
+*.log
+
+# --- Données brutes (non versionnées) ---
+data/raw/
+
+# --- Fichiers système ---
+.DS_Store
+Thumbs.db
