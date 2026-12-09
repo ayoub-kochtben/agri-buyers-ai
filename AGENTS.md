@@ -1,37 +1,37 @@
-# AGENTS.md — Règles permanentes du projet
+# AGENTS.md — Permanent project rules
 
-## PROJET
+## PROJECT
 
-Plateforme IA qui trouve des acheteurs (importateurs, grossistes, distributeurs)
-de produits agroalimentaires (dattes, pommes, tomates...) dans le monde entier.
+AI platform that finds buyers (importers, wholesalers, distributors)
+of agri-food products (dates, apples, tomatoes...) worldwide.
 
-## STACK FIXE (ne change jamais sans demande explicite de l'utilisateur)
+## FIXED STACK (never change without an explicit request from the user)
 
-- **Backend** : Python 3.11 + FastAPI
-- **Base de données** : PostgreSQL + pgvector
-- **Déploiement** : Docker Compose
-- **Frontend (plus tard)** : Next.js + Tailwind
-- **IA** : fournisseur LLM configurable via `.env` (`LLM_BASE_URL`, `LLM_API_KEY`,
-  `LLM_MODEL`), format compatible OpenAI. Par défaut Gemini, avec un fournisseur
-  de secours. Aucun nom de modèle ni clé en dur dans le code.
+- **Backend**: Python 3.11 + FastAPI
+- **Database**: PostgreSQL + pgvector
+- **Deployment**: Docker Compose
+- **Frontend (later)**: Next.js + Tailwind
+- **AI**: LLM provider configurable through `.env` (`LLM_BASE_URL`, `LLM_API_KEY`,
+  `LLM_MODEL`), OpenAI-compatible format. Gemini by default, with a fallback
+  provider. No model name or key hard-coded in the code.
 
-## RÈGLES DE TRAVAIL
+## WORKING RULES
 
-1. **Une tâche à la fois.** Ne faire que ce qui est demandé, rien d'autre.
-2. **Plan avant code** : écrire un plan court (5 lignes max) et attendre l'accord
-   de l'utilisateur si la tâche touche plus de 3 fichiers.
-3. **Aucun secret dans le code ni dans git** : tout passe par `.env`
-   (fournir un `.env.example` sans valeurs réelles).
-4. **Provenance des données** : chaque donnée d'entreprise garde sa source,
-   sa date et un score de confiance.
-5. **Ne jamais inventer de données** : si une info manque, mettre `null`.
-6. **Code simple**, commenté en français, avec des tests pour la logique importante.
-7. **À la fin de chaque tâche**, donner : la liste des fichiers créés ou modifiés,
-   la commande pour lancer/tester, et ce qui reste à faire.
-8. **Respecter les quotas gratuits des API** : cache des résultats, pauses entre
-   appels, nouvelle tentative avec attente si limite atteinte.
+1. **One task at a time.** Do only what is asked, nothing else.
+2. **Plan before code**: write a short plan (5 lines max) and wait for the user's
+   approval if the task touches more than 3 files.
+3. **No secrets in the code or in git**: everything goes through `.env`
+   (provide a `.env.example` without real values).
+4. **Data provenance**: every piece of company data keeps its source,
+   its date and a confidence score.
+5. **Never make up data**: if a piece of information is missing, use `null`.
+6. **Simple code**, commented in French, with tests for important logic.
+7. **At the end of each task**, provide: the list of files created or modified,
+   the command to run/test, and what remains to be done.
+8. **Respect free API quotas**: cache results, pause between
+   calls, retry with a wait if a limit is reached.
 
-## STRUCTURE CIBLE
+## TARGET STRUCTURE
 
 ```
 backend/

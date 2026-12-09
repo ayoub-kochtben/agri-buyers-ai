@@ -1,89 +1,89 @@
 # Agri-Buyers AI
 
-Plateforme IA pour trouver des **acheteurs de produits agroalimentaires** (importateurs, grossistes, distributeurs) dans le monde entier : dattes, pommes, tomates…
+AI platform to find **buyers of agri-food products** (importers, wholesalers, distributors) worldwide: dates, apples, tomatoes…
 
-> **État du projet : ossature technique.** La base PostgreSQL + pgvector et le backend FastAPI démarrent avec Docker Compose et exposent des routes de santé. La recherche d'acheteurs et le frontend restent à construire.
+> **Project status: technical skeleton.** The PostgreSQL + pgvector database and the FastAPI backend start with Docker Compose and expose health routes. Buyer search and the frontend are still to be built.
 
-## Objectif
+## Goals
 
-- Rechercher des entreprises acheteuses par produit et par pays
-- Conserver pour chaque donnée d'entreprise **sa source, sa date et un score de confiance**
-- Ne jamais inventer de données : une information manquante reste `null`
-- Utiliser un LLM configurable (format compatible OpenAI) avec un fournisseur de secours
+- Search for buying companies by product and by country
+- Keep, for every piece of company data, **its source, its date and a confidence score**
+- Never make up data: missing information stays `null`
+- Use a configurable LLM (OpenAI-compatible format) with a fallback provider
 
 ## Stack
 
-| Couche | Technologie |
+| Layer | Technology |
 | --- | --- |
 | Backend | Python 3.11 + FastAPI |
-| Base de données | PostgreSQL 16 + pgvector |
-| Déploiement | Docker Compose |
-| IA | LLM compatible OpenAI, configuré par `.env` (Gemini par défaut + secours) |
-| Frontend (à venir) | Next.js + Tailwind |
+| Database | PostgreSQL 16 + pgvector |
+| Deployment | Docker Compose |
+| AI | OpenAI-compatible LLM, configured through `.env` (Gemini by default + fallback) |
+| Frontend (coming) | Next.js + Tailwind |
 
 ## Structure
 
 ```
 backend/
 ├── app/
-│   ├── main.py        Application FastAPI (routes)
-│   └── config.py      Lecture de la configuration (.env)
-├── db/init.sql        Active l'extension pgvector au premier démarrage
+│   ├── main.py        FastAPI application (routes)
+│   └── config.py      Configuration loading (.env)
+├── db/init.sql        Enables the pgvector extension on first start
 ├── Dockerfile
 └── requirements.txt
-docker-compose.yml     Services db (pgvector) + backend
-.env.example           Modèle de configuration, sans valeurs réelles
-AGENTS.md              Règles du projet pour les agents IA
+docker-compose.yml     db (pgvector) + backend services
+.env.example           Configuration template, without real values
+AGENTS.md              Project rules for AI agents
 ```
 
-Structure cible : `backend/`, `frontend/`, `data/reference/`, `scripts/`, `docs/`.
+Target structure: `backend/`, `frontend/`, `data/reference/`, `scripts/`, `docs/`.
 
-## Démarrage rapide
+## Quick start
 
-Prérequis : [Docker](https://www.docker.com/) avec Docker Compose.
+Requirement: [Docker](https://www.docker.com/) with Docker Compose.
 
-1. Copier le fichier d'exemple et remplir les valeurs :
+1. Copy the example file and fill in the values:
 
    ```bash
    cp .env.example .env
    ```
 
-2. Lancer la base et le backend :
+2. Start the database and the backend:
 
    ```bash
    docker compose up --build
    ```
 
-   Le backend attend que la base soit prête (healthcheck), puis démarre sur <http://localhost:8000> avec rechargement automatique.
+   The backend waits for the database to be ready (healthcheck), then starts on <http://localhost:8000> with auto-reload.
 
-3. Vérifier que tout fonctionne :
+3. Check that everything works:
 
    ```bash
    curl http://localhost:8000/health      # {"status":"ok"}
    curl http://localhost:8000/health/db   # {"db":"ok","pgvector":true}
    ```
 
-La documentation interactive de l'API est disponible sur <http://localhost:8000/docs>.
+Interactive API documentation is available at <http://localhost:8000/docs>.
 
 ## Configuration (`.env`)
 
-| Variable | Rôle |
+| Variable | Purpose |
 | --- | --- |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Identifiants de la base PostgreSQL |
-| `DATABASE_URL` | URL de connexion, ex. `postgresql://user:password@db:5432/mabase` |
-| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Fournisseur LLM principal |
-| `LLM_FALLBACK_BASE_URL`, `LLM_FALLBACK_API_KEY`, `LLM_FALLBACK_MODEL` | Fournisseur LLM de secours |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | PostgreSQL database credentials |
+| `DATABASE_URL` | Connection URL, e.g. `postgresql://user:password@db:5432/mydb` |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Main LLM provider |
+| `LLM_FALLBACK_BASE_URL`, `LLM_FALLBACK_API_KEY`, `LLM_FALLBACK_MODEL` | Fallback LLM provider |
 
-Aucun secret n'est versionné : le fichier `.env` est ignoré par Git.
+No secret is versioned: the `.env` file is ignored by Git.
 
-## Feuille de route
+## Roadmap
 
-- [x] Ossature : Docker Compose, FastAPI, PostgreSQL + pgvector
-- [ ] Modèle de données des entreprises (source, date, score de confiance)
-- [ ] Collecte et recherche d'acheteurs par produit et par pays
-- [ ] Intégration du LLM (principal + secours, cache et gestion des quotas)
-- [ ] Frontend Next.js + Tailwind
+- [x] Skeleton: Docker Compose, FastAPI, PostgreSQL + pgvector
+- [ ] Company data model (source, date, confidence score)
+- [ ] Buyer collection and search by product and by country
+- [ ] LLM integration (main + fallback, caching and quota handling)
+- [ ] Next.js + Tailwind frontend
 
-## Règles du projet
+## Project rules
 
-Les règles de travail (une tâche à la fois, aucun secret dans Git, provenance des données, code commenté en français, tests pour la logique importante) sont décrites dans [AGENTS.md](AGENTS.md).
+The working rules (one task at a time, no secrets in Git, data provenance, code commented in French, tests for important logic) are described in [AGENTS.md](AGENTS.md).
